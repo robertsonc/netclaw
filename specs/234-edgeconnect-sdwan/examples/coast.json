@@ -1,0 +1,63 @@
+{
+  "format": "synthetic-review-v1",
+  "fabric": "Coast",
+  "observed_at": "2026-03-04T11:05:00Z",
+  "scope": "All five visible appliances. Tunnels are branch-originated toward Harbor only.",
+  "appliances": [
+    {"id":"h","site":"Harbor","name":"Harbor-1","role":"hub","reachable":true},
+    {"id":"g1","site":"Grove","name":"Grove-1","role":"branch","reachable":true},
+    {"id":"g2","site":"Grove","name":"Grove-2","role":"branch","reachable":false,"last_seen":"2026-03-04T10:36:00Z"},
+    {"id":"m","site":"Mesa","name":"Mesa-1","role":"branch","reachable":true},
+    {"id":"b","site":"Bay","name":"Bay-1","role":"branch","reachable":true}
+  ],
+  "active_alarm_summary": {"critical":2,"major":1,"minor":0,"warning":0},
+  "active_alarms": [
+    {"id":"a1","owner":"g2","severity":"critical","event":"controller contact lost","service_impact":null,"at":"2026-03-04T10:37:00Z"},
+    {"id":"a2","owner":"m","severity":"critical","event":"bond down toward Harbor","service_impact":true,"at":"2026-03-04T10:52:00Z"},
+    {"id":"a3","owner":"g1","severity":"major","event":"fiber path down","service_impact":false,"at":"2026-03-04T10:59:00Z"}
+  ],
+  "bonds": [
+    {"owner":"g1","peer":"h","id":"ov1","overlay":"Business","status":"Up","children":["p1","p2"]},
+    {"owner":"g2","peer":"h","id":"ov1","overlay":"Business","status":"Up","children":["p1","p2"]},
+    {"owner":"m","peer":"h","id":"ov1","overlay":"Business","status":"Down","children":["p1"]},
+    {"owner":"b","peer":"h","id":"ov1","overlay":"Business","status":"Up","children":["p1","p2"]}
+  ],
+  "physical": [
+    {"owner":"g1","peer":"h","id":"p1","label":"Fiber","status":"Down"},
+    {"owner":"g1","peer":"h","id":"p2","label":"Cable","status":"Up - Idle"},
+    {"owner":"g2","peer":"h","id":"p1","label":"Fiber","status":"Up"},
+    {"owner":"g2","peer":"h","id":"p2","label":"Cable","status":"Up"},
+    {"owner":"m","peer":"h","id":"p1","label":"Fiber","status":"Down"},
+    {"owner":"b","peer":"h","id":"p1","label":"Fiber","status":"Up"},
+    {"owner":"b","peer":"h","id":"p2","label":"Cable","status":"Up"}
+  ],
+  "quality": {
+    "owner": "b",
+    "peer": "h",
+    "direction": "branch to hub",
+    "from": "2026-03-04T11:00:00Z",
+    "until_exclusive": "2026-03-04T11:05:00Z",
+    "step_seconds": 60,
+    "columns": [
+      "minute_start_utc",
+      "peak_latency_ms",
+      "mean_jitter_ms",
+      "packets",
+      "lost_pre_fec",
+      "lost_post_fec"
+    ],
+    "p1": [
+      ["11:00",20,2,1000,0,0],
+      ["11:01",96,9,1000,20,0],
+      ["11:02",30,3,1000,5,0],
+      ["11:04",21,2,1000,0,0]
+    ],
+    "p2": [
+      ["11:00",22,2,1000,0,0],
+      ["11:01",24,3,1000,0,0],
+      ["11:02",23,2,1000,0,0],
+      ["11:03",140,8,1000,3,1],
+      ["11:04",25,2,1000,0,0]
+    ]
+  }
+}
